@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "cn.dg32z.neko",
+    "module": "NekoDatabase-API",
+    "version": "1.0.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "NekoDatabase-API-1.0.1.jar",
+          "url": "NekoDatabase-API-1.0.1.jar",
+          "size": 14130,
+          "sha512": "3a441e6df2da09e51d66f2a38f645f6389e43e32b014c4523b57bdcf63ad5f3deb3d8a5b7d622a942c4b8e22ad6722d50e0933678e02d2dce7eb549e27eb9475",
+          "sha256": "2d6148fa436cac6c8024610beadb08af2dac98f92cbe116220f5b929dced215b",
+          "sha1": "5dba0b27c970a9ca40a36810ee686a03916c5579",
+          "md5": "7546b9f806bc6ef7c4c5e7b1c6187b45"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "NekoDatabase-API-1.0.1.jar",
+          "url": "NekoDatabase-API-1.0.1.jar",
+          "size": 14130,
+          "sha512": "3a441e6df2da09e51d66f2a38f645f6389e43e32b014c4523b57bdcf63ad5f3deb3d8a5b7d622a942c4b8e22ad6722d50e0933678e02d2dce7eb549e27eb9475",
+          "sha256": "2d6148fa436cac6c8024610beadb08af2dac98f92cbe116220f5b929dced215b",
+          "sha1": "5dba0b27c970a9ca40a36810ee686a03916c5579",
+          "md5": "7546b9f806bc6ef7c4c5e7b1c6187b45"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "NekoDatabase-API-1.0.1-sources.jar",
+          "url": "NekoDatabase-API-1.0.1-sources.jar",
+          "size": 8060,
+          "sha512": "f80eb9226afe778c96fcb1709e764a9e9b54b863b5c2332461b713d868b63619dc1196e9e350921a5371f6f404b2bf52edf028fdd1f7f7cc54218623152af622",
+          "sha256": "0194d2890b850a4777f65f9cd8e8a5ac623c9df4c0d867966baa2c177092aa4c",
+          "sha1": "e2500fd8ebd82d23a75da83d9b1edf2f8062e9a9",
+          "md5": "31a83554ec4e10c151e8f09d402e7899"
+        }
+      ]
+    }
+  ]
+}
