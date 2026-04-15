@@ -1,6 +1,7 @@
 plugins {
     `java-library`
     `maven-publish`
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 java {
@@ -10,7 +11,8 @@ java {
 
 dependencies {
     api(project(":NekoDatabase-API"))
-    compileOnly("org.mongodb:mongodb-driver-sync:5.3.0-beta0")
+    implementation("org.mongodb:mongodb-driver-sync:5.3.0-beta0")
+    compileOnly("org.jetbrains:annotations:24.1.0")
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -18,11 +20,16 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
 }
 
+tasks.shadowJar {
+    archiveClassifier.set("")
+    mergeServiceFiles()
+}
+
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
             artifactId = "NekoDatabase-Mongo"
-            from(components["java"])
+            artifact(tasks["shadowJar"])
         }
     }
     repositories {

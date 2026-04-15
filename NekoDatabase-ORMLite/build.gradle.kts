@@ -1,6 +1,7 @@
 plugins {
     `java-library`
     `maven-publish`
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 java {
@@ -10,13 +11,14 @@ java {
 
 dependencies {
     api(project(":NekoDatabase-API"))
-    compileOnly("com.j256.ormlite:ormlite-core:6.1")
-    compileOnly("com.j256.ormlite:ormlite-jdbc:6.1")
-    compileOnly("com.zaxxer:HikariCP:6.3.0")
-    compileOnly("org.xerial:sqlite-jdbc:3.50.2.0")
-    compileOnly("com.h2database:h2:2.3.232")
-    compileOnly("com.mysql:mysql-connector-j:9.1.0")
-    compileOnly("org.mariadb.jdbc:mariadb-java-client:3.5.3")
+    implementation("com.j256.ormlite:ormlite-core:6.1")
+    implementation("com.j256.ormlite:ormlite-jdbc:6.1")
+    implementation("com.zaxxer:HikariCP:6.3.0")
+    implementation("org.xerial:sqlite-jdbc:3.50.2.0")
+    implementation("com.h2database:h2:2.3.232")
+    implementation("com.mysql:mysql-connector-j:9.1.0")
+    implementation("org.mariadb.jdbc:mariadb-java-client:3.5.3")
+    compileOnly("org.jetbrains:annotations:24.1.0")
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -24,11 +26,16 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
 }
 
+tasks.shadowJar {
+    archiveClassifier.set("")
+    mergeServiceFiles()
+}
+
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
             artifactId = "NekoDatabase-ORMLite"
-            from(components["java"])
+            artifact(tasks["shadowJar"])
         }
     }
     repositories {
